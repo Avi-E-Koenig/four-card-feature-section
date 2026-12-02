@@ -1,104 +1,109 @@
-# Frontend Mentor - Four card feature section
+# Frontend Mentor - Four card feature section solution
 
-![Design preview for the Four card feature section coding challenge](./design/desktop-preview.jpg)
+This is a solution to the [Four card feature section challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/four-card-feature-section-weK1eFYK). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML and CSS.**
+A responsive feature section with a two-weight heading, an intro and four color-coded cards that stack on phones, form a diamond on tablets and a staggered three-column layout on desktop; the only interactive elements are the footer links, which have hover and keyboard focus styles.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this feature section and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should:
+Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Four feature cards in a staggered three-column layout below a centered heading](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Solution URL: _added after submission_
+- Repository URL: [github.com/Avi-E-Koenig/four-card-feature-section](https://github.com/Avi-E-Koenig/four-card-feature-section)
+- Live Site URL: [avi-e-koenig.github.io/four-card-feature-section](https://avi-e-koenig.github.io/four-card-feature-section/)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## My process
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+Colors and fonts come from the style guide; text sizes, spacing and the tablet layout come from the Figma file. The header and card positions were measured against the Figma frames at 375px, 768px and 1440px, and the layout was checked at widths from 320px to 1920px in Chromium and Firefox.
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+### Built with
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- Semantic HTML5 markup (`main`, `header`, `ul`, one `h1` and an `h2` per card)
+- CSS custom properties mirroring the Figma tokens
+- CSS Grid for the layouts, Flexbox inside the cards
+- Mobile-first layout with two `em` breakpoints
+- Google Fonts (Poppins 200, 400, 600)
 
-## Using AI coding assistants
+### What I learned
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+**Half-card offsets with spans.** In the desktop design the outer cards sit halfway between the two middle ones. With four equal rows and every card spanning two of them, starting one row later shifts a card by exactly half a card plus half a gap. No margins or transforms are needed:
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```css
+.features__list {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+.card--supervisor {
+  grid-area: 2 / 1 / span 2;
+}
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+.card--team-builder {
+  grid-area: 1 / 2 / span 2;
+}
+```
 
-## Building your project
+The tablet diamond is the same idea turned 90 degrees: four columns, each card spanning two, and the single cards starting on column 2.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**One accent bar, four colors.** Each modifier only sets `--card-accent`. The bar is a background layer, so the card's rounded corners clip it the way the design does, while a `border-top` would curve and taper at the corners:
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+```css
+background: linear-gradient(var(--card-accent) 0 0) top / 100% 4px no-repeat
+  var(--clr-white);
+```
 
-## Deploying your project
+### What tripped me up
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**The tablet design uses a different card order.** Mobile starts with Supervisor, but the tablet diamond puts Team Builder on top, so no single HTML order matches both. I kept the mobile order in the HTML and placed the cards with grid. I normally avoid visual reordering, but these are four independent cards with nothing focusable inside, so tab order is unaffected and the content makes sense in any order.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**The title broke onto extra lines at 320px.** At that width "Reliable, efficient delivery" needs slightly more room than 30px side padding leaves. A fluid title size alone fixed it in Firefox but not in Chromium, so the side padding is fluid too and still reaches 30px at 375px.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**Larger default fonts.** With a 20px browser default font, the `em` breakpoints trigger later, so a 1024px window gets the tablet layout instead of three squeezed columns. On screens around 320px to 340px the title still wraps to four lines at that setting; `text-wrap: balance` keeps those lines even.
 
-## Create a custom `README.md`
+### Continued development
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- Try container queries, so the layout follows the width of the section rather than the viewport.
+- Self-host the fonts (subset WOFF2) instead of using Google Fonts, to drop the third-party request.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Useful resources
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- [MDN – `grid-area`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-area) - Shorthand for row and column placement with spans.
+- [MDN – Grid layout and accessibility](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_layout_and_accessibility) - When visual reordering becomes a problem.
 
-## Submitting your solution
+### AI Collaboration
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- I directed the work, decided how to handle the tablet card order, and reviewed the result. Claude drafted the markup, CSS and this README, and read the exact values from the Figma file.
+- Verification was tool-driven: geometry measurements against the Figma frames, a width sweep in Chromium and Firefox (including a 20px default font), automated hover and keyboard focus checks, and WCAG contrast calculations.
+- The width sweep caught the 320px title wrap.
 
-## Sharing your solution
+## Author
 
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
