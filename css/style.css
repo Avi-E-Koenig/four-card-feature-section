@@ -1,0 +1,243 @@
+/* ---------- Design tokens (style-guide.md + Figma) ---------- */
+:root {
+  --clr-red: hsl(0, 78%, 62%);
+  --clr-cyan: hsl(180, 62%, 55%);
+  --clr-orange: hsl(34, 97%, 64%);
+  --clr-blue: hsl(212, 86%, 64%);
+  --clr-grey-500: hsl(234, 12%, 34%);
+  --clr-grey-400: hsl(212, 6%, 44%);
+  --clr-grey-50: hsl(0, 0%, 98%);
+  --clr-white: hsl(0, 0%, 100%);
+
+  --ff-sans: "Poppins", sans-serif;
+  --fw-extralight: 200;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+
+  /* Figma text presets */
+  --fs-preset-1: clamp(1.25rem, 6.4vw, 1.5rem); /* title: 24px at 375px */
+  --fs-preset-3: 1.25rem; /* 20px card title */
+  --fs-preset-4: 0.9375rem; /* 15px intro */
+  --fs-preset-5: 0.8125rem; /* 13px card text */
+
+  --space-100: 0.5rem; /* 8px */
+  --space-200: 1rem; /* 16px */
+  --space-400: 2rem; /* 32px */
+
+  --radius: 0.5rem; /* 8px */
+  --shadow: 0 15px 30px -11px hsl(213, 47%, 67%, 0.5);
+
+  --page-top: 3.5rem; /* 56px */
+  --header-gap: 3.75rem; /* 60px */
+  --page-inline: clamp(1rem, 8vw, 1.875rem); /* 30px from 375px up */
+}
+
+/* ---------- Minimal reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Page ---------- */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font-family: var(--ff-sans);
+  font-weight: var(--fw-regular);
+  color: var(--clr-grey-500);
+  background-color: var(--clr-grey-50);
+}
+
+.features {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--header-gap);
+  padding: var(--page-top) var(--page-inline) 3rem;
+}
+
+/* ---------- Header ---------- */
+.features__header {
+  display: grid;
+  gap: var(--space-200);
+  max-width: 33.75rem; /* 540px */
+  text-align: center;
+}
+
+.features__title {
+  font-size: var(--fs-preset-1);
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+  text-wrap: balance;
+}
+
+.features__title-light,
+.features__title-bold {
+  display: block;
+}
+
+.features__title-light {
+  font-weight: var(--fw-extralight);
+}
+
+.features__title-bold {
+  font-weight: var(--fw-semibold);
+}
+
+.features__intro {
+  font-size: var(--fs-preset-4);
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+}
+
+/* ---------- Card list (mobile: one column) ---------- */
+.features__list {
+  display: grid;
+  gap: var(--space-400);
+  width: min(100%, 21.875rem); /* 350px */
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 15.625rem; /* 250px */
+  padding: var(--space-400);
+  border-radius: var(--radius);
+  /* Accent bar as a background layer, so the radius clips it flat as in Figma */
+  background: linear-gradient(var(--card-accent) 0 0) top / 100% 4px no-repeat
+    var(--clr-white);
+  box-shadow: var(--shadow);
+}
+
+.card--supervisor {
+  --card-accent: var(--clr-cyan);
+}
+
+.card--team-builder {
+  --card-accent: var(--clr-red);
+}
+
+.card--karma {
+  --card-accent: var(--clr-orange);
+}
+
+.card--calculator {
+  --card-accent: var(--clr-blue);
+}
+
+.card__title {
+  margin-bottom: 0.375rem; /* 6px */
+  font-size: var(--fs-preset-3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+}
+
+.card__text {
+  margin-bottom: var(--space-400);
+  font-size: var(--fs-preset-5);
+  line-height: 1.6;
+  letter-spacing: 0.09px;
+  color: var(--clr-grey-400);
+}
+
+.card__icon {
+  align-self: flex-end;
+}
+
+/* ---------- Tablet: diamond ----------
+   Each card spans 2 of 4 columns, so starting on column 2 centers it. */
+@media (min-width: 45em) {
+  :root {
+    --fs-preset-1: 2.25rem; /* 36px */
+    --page-top: 5rem; /* 80px */
+    --header-gap: 4.625rem; /* 74px */
+  }
+
+  .features__list {
+    grid-template-columns: repeat(4, 1fr);
+    width: min(100%, 41.25rem); /* 660px */
+  }
+
+  .card--team-builder {
+    grid-area: 1 / 2 / auto / span 2;
+  }
+
+  .card--supervisor {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+
+  .card--karma {
+    grid-area: 2 / 3 / auto / span 2;
+  }
+
+  .card--calculator {
+    grid-area: 3 / 2 / auto / span 2;
+  }
+}
+
+/* ---------- Desktop: three columns ----------
+   Same idea turned 90 degrees: each card spans 2 of 4 rows, so the outer
+   cards starting on row 2 sit halfway between the middle ones. */
+@media (min-width: 64em) {
+  :root {
+    --page-top: 6.375rem; /* 102px */
+  }
+
+  .features__list {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    width: min(100%, 69.625rem); /* 1114px */
+  }
+
+  .card--supervisor {
+    grid-area: 2 / 1 / span 2;
+  }
+
+  .card--team-builder {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .card--karma {
+    grid-area: 3 / 2 / span 2;
+  }
+
+  .card--calculator {
+    grid-area: 2 / 3 / span 2;
+  }
+}
+
+/* ---------- Attribution ---------- */
+.attribution {
+  padding: var(--space-200);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.attribution a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.attribution a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
