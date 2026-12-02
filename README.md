@@ -33,7 +33,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: _added after submission_
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/four-card-section-with-css-grid-spans-diamond-tablet-and-figma-tokens-Zvqt3ty8fQ)
 - Repository URL: [github.com/Avi-E-Koenig/four-card-feature-section](https://github.com/Avi-E-Koenig/four-card-feature-section)
 - Live Site URL: [avi-e-koenig.github.io/four-card-feature-section](https://avi-e-koenig.github.io/four-card-feature-section/)
 
